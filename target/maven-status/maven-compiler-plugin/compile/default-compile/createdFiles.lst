@@ -1,0 +1,4 @@
+com\videogamesales\Main.class
+com\videogamesales\model\Game.class
+com\videogamesales\service\CSVReader.class
+com\videogamesales\service\GameService.class
