@@ -1,4 +1,7 @@
-com\videogamesales\Main.class
-com\videogamesales\model\Game.class
+com\videogamesales\sorting\SelectionSort.class
+com\videogamesales\sorting\SortingStrategy.class
 com\videogamesales\service\CSVReader.class
 com\videogamesales\service\GameService.class
+com\videogamesales\Main.class
+com\videogamesales\model\Game.class
+com\videogamesales\sorting\QuickSort.class
