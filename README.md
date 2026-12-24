@@ -1,8 +1,8 @@
 Judul: Fitur Urutkan Game berdasarkan Tahun rilis (dashboard internal publisher game)
 
 Anggota: 
-1. Muhammad Zaidaan Ammirudin
-2. Muhammad Davino Syaumi Rako
+1. Muhammad Zaidaan Ammirudin - 103022500022
+2. Muhammad Davino Syaumi Rako - 103022530028
 
 1. Deskripsi Studi Kasus
 Studi kasus ini membahas mengenai fitur pengurutan(sorting) daftar game berdasarkan tahun rilis pada dashboard publisher game yang bertujuan agar publisher dapat mengetahui dan melakukan analisis terhadap tren penjualan game dari waktu ke waktu.
