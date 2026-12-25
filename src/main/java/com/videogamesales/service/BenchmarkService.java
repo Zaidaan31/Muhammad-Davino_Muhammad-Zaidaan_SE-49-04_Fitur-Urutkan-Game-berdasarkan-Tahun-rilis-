@@ -39,7 +39,7 @@ public class BenchmarkService {
 
         Game[] input = testData.toArray(new Game[0]);
 
-        SortingStrategy sortingStrategy = createStrategy(algorithm);
+        SortingStrategy sortingStrategy = createStrategy(algorithm, scenario);
 
         warmUp(sortingStrategy, input);
 
@@ -54,13 +54,13 @@ public class BenchmarkService {
         );
     }
 
-    private SortingStrategy createStrategy(String algorithm) {
+    private SortingStrategy createStrategy(String algorithm, String scenario) {
         if (algorithm.equals("Selection Sort")) {
             return new SelectionSort();
         }
 
         if (algorithm.equals("Quick Sort")) {
-            return new QuickSort();
+            return new QuickSort(scenario.startsWith("Worst"));
         }
 
         throw new IllegalArgumentException("Algoritma tidak dikenal.");
@@ -112,10 +112,7 @@ public class BenchmarkService {
                 break;
 
             case "Worst Case (Terurut Naik, Pivot Awal)":
-                games.sort(
-                        Comparator.comparingInt(Game::getYear)
-                                .reversed()
-                );
+                games.sort(Comparator.comparingInt(Game::getYear));
                 break;
 
             default:
