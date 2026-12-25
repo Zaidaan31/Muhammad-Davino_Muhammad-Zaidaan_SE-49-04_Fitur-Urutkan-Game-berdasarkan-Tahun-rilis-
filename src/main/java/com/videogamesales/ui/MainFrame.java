@@ -373,7 +373,7 @@ public class MainFrame extends JFrame {
         }
 
         String[] algorithms = {"Selection Sort", "Quick Sort"};
-        int[] inputSizes = {100, 1000, 5000, 10000, games.size()};
+        int[] inputSizes = {100, 300, 400, 600, 800, 1000};
         String[] scenarios = new String[scenarioCombo.getItemCount()];
 
         for (int i = 0; i < scenarios.length; i++) {
