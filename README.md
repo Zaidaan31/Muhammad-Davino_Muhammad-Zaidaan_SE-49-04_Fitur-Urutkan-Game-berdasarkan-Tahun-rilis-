@@ -53,23 +53,24 @@ Pengujian dilakukan dengan tiga kondisi yaitu best case, average case, dan worst
 
 ## D. Screenshot tampilan Aplikasi
 ### 1. Tabel Hasil Pengujian
-<img width="1280" height="764" alt="image" src="https://github.com/user-attachments/assets/39635fb2-5c20-4269-8e11-3c237242e590" />
-<img width="1280" height="447" alt="image" src="https://github.com/user-attachments/assets/fec164c8-71d2-4132-9a1c-4e6361a9ba9f" />
+<img width="1280" height="766" alt="image" src="https://github.com/user-attachments/assets/cfbced52-985c-454e-90f4-26ab120bf62c" />
+<img width="1277" height="453" alt="image" src="https://github.com/user-attachments/assets/2acde557-71f0-4b09-8a74-ceb1d9292007" />
+<img width="1280" height="86" alt="image" src="https://github.com/user-attachments/assets/661f3228-49cf-45ef-9dca-b1601a5df598" />
 
-Gambar di atas menampilkan hasil 30 kombinasi pengujian (2 algoritma × 5 ukuran input × 3 skenario) dari fitur Jalankan Semua, lengkap dengan jumlah perbandingan dan waktu eksekusi dalam milidetik (ms).
+Gambar di atas menampilkan hasil 36 kombinasi pengujian (2 algoritma × 6 ukuran input × 3 skenario) dari fitur Jalankan Semua, lengkap dengan jumlah perbandingan dan waktu eksekusi dalam milidetik (ms).
 
 ### 2. Halaman Hasil Sorting
 <img width="2559" height="1528" alt="image" src="https://github.com/user-attachments/assets/4524d6f4-dce8-4032-a413-3fc0b8986e19" />
 Tampilan daftar 16.327 game valid yang sudah diurutkan berdasarkan tahun rilis dari yang paling lama (1980) ke terbaru memakai Quick Sort.
 
 ### 3. Grafik Running Time (Skala Logaritmik)
-<img width="1280" height="764" alt="image" src="https://github.com/user-attachments/assets/5e268db5-3901-4e9a-9f88-a1b7ccc2a8c1" />
-Grafik yang sama dengan opsi Skala logaritmik dicentang. Mode ini memperjelas perbedaan waktu pada ukuran input kecil yang pada skala linear tampak berdekatan di dekat nol. Pada kedua algoritma, best case selalu menjadi yang tercepat.
+<img width="1094" height="475" alt="image" src="https://github.com/user-attachments/assets/526e2468-47f4-4c98-969f-bf02db710fd6" />
+Grafik ini memakai data yang sama dengan sumbu waktu berskala logaritmik, sehingga nilai-nilai kecil lebih mudah dibedakan. Jarak vertikal antargaris menunjukkan rasio waktu. Pada Selection Sort, average case dan worst case hampir sama, sedangkan best case konsisten lebih rendah. Pada Quick Sort, worst case terpisah jauh dari best case dan average case, dan jaraknya makin lebar seiring bertambahnya ukuran input.
 
 ### 2. Grafik Running Time (Skala Linear)
-<img width="1280" height="764" alt="image" src="https://github.com/user-attachments/assets/038abf1d-21e7-4d2a-bd80-2918ad7e8013" />
+<img width="1078" height="478" alt="image" src="https://github.com/user-attachments/assets/6547d71c-9937-437d-9f69-7aa2fabcc9bd" />
+Grafik ini menunjukkan running time (ms) terhadap ukuran input. Pada Selection Sort, average case dan worst case hampir berimpit dan melengkung naik hingga sekitar 0,4 ms pada n = 1000, sesuai dengan O(n²). Best case juga naik, tetapi lebih rendah (0,162 ms). Pada Quick Sort, best case dan average case tumbuh landai (0,013 ms dan 0,020 ms), sesuai dengan O(n log n). Worst case naik tajam hingga 0,213 ms karena pivot awal pada data terurut menghasilkan partisi yang tidak seimbang, yaitu O(n²).
 
-Grafik running time Selection Sort (kiri) dan Quick Sort (kanan) untuk ukuran input 100 sampai 1.000. Pada n = 1.000, Selection Sort membutuhkan sekitar 0,6–0,7 ms pada average dan worst case, sedangkan Quick Sort hanya sekitar 0,03 ms. Skala sumbu Y kedua grafik berbeda, sehingga kedua algoritma dibandingkan dari angkanya, bukan dari tinggi garisnya.
 
 
 ## E. Cara Menjalankan Aplikasi (run)
@@ -99,43 +100,44 @@ Grafik running time Selection Sort (kiri) dan Quick Sort (kanan) untuk ukuran in
 
 ## F. Hasil dan Tabel Running Time
 ### 1. Best Case
-Data disusun terurut naik berdasarkan tahun rilis.
-
-| Ukuran Input (n) | Perbandingan Selection Sort | Waktu Selection Sort (ms) | Perbandingan Quick Sort | Waktu Quick Sort (ms) |
+| n | Selection Sort (ms) | Quick Sort (ms) | Perbandingan Selection | Perbandingan Quick |
 |---:|---:|---:|---:|---:|
-| 100 | 4.950 | 0,002 | 838 | 0,001 |
-| 300 | 44.850 | 0,018 | 3.070 | 0,004 |
-| 400 | 79.800 | 0,025 | 4.270 | 0,005 |
-| 600 | 179.700 | 0,061 | 6.788 | 0,009 |
-| 800 | 319.600 | 0,096 | 9.414 | 0,014 |
-| 1.000 | 499.500 | 0,163 | 12.093 | 0,013 |
+| 100 | 0,002 | 0,001 | 4.950 | 838 |
+| 300 | 0,013 | 0,004 | 44.850 | 3.070 |
+| 400 | 0,027 | 0,007 | 79.800 | 4.270 |
+| 600 | 0,057 | 0,009 | 179.700 | 6.788 |
+| 800 | 0,086 | 0,012 | 319.600 | 9.414 |
+| 1000 | 0,162 | 0,013 | 499.500 | 12.093 |
+
 
 ### 2. Average Case
-Data disusun secara acak.
-
-| Ukuran Input (n) | Perbandingan Selection Sort | Waktu Selection Sort (ms) | Perbandingan Quick Sort | Waktu Quick Sort (ms) |
+| n | Selection Sort (ms) | Quick Sort (ms) | Perbandingan Selection | Perbandingan Quick |
 |---:|---:|---:|---:|---:|
-| 100 | 4.950 | 0,005 | 977 | 0,001 |
-| 300 | 44.850 | 0,032 | 3.269 | 0,004 |
-| 400 | 79.800 | 0,061 | 4.888 | 0,007 |
-| 600 | 179.700 | 0,155 | 7.727 | 0,011 |
-| 800 | 319.600 | 0,267 | 9.856 | 0,022 |
-| 1.000 | 499.500 | 0,693 | 14.848 | 0,030 |
+| 100 | 0,005 | 0,002 | 4.950 | 977 |
+| 300 | 0,037 | 0,007 | 44.850 | 3.269 |
+| 400 | 0,067 | 0,007 | 79.800 | 4.888 |
+| 600 | 0,141 | 0,010 | 179.700 | 7.727 |
+| 800 | 0,249 | 0,014 | 319.600 | 9.856 |
+| 1000 | 0,390 | 0,020 | 499.500 | 14.848 |
+
 
 ### 3. Worst Case
-Data disusun terurut turun berdasarkan tahun rilis.
-
-| Ukuran Input (n) | Perbandingan Selection Sort | Waktu Selection Sort (ms) | Perbandingan Quick Sort | Waktu Quick Sort (ms) |
+| n | Selection Sort (ms) | Quick Sort (ms) | Perbandingan Selection | Perbandingan Quick |
 |---:|---:|---:|---:|---:|
-| 100 | 4.950 | 0,006 | 840 | 0,002 |
-| 300 | 44.850 | 0,051 | 3.069 | 0,006 |
-| 400 | 79.800 | 0,098 | 4.263 | 0,010 |
-| 600 | 179.700 | 0,203 | 6.788 | 0,014 |
-| 800 | 319.600 | 0,365 | 9.401 | 0,020 |
-| 1.000 | 499.500 | 0,567 | 12.086 | 0,035 |
+| 100 | 0,004 | 0,002 | 4.950 | 4.950 |
+| 300 | 0,041 | 0,017 | 44.850 | 44.850 |
+| 400 | 0,069 | 0,028 | 79.800 | 79.800 |
+| 600 | 0,139 | 0,062 | 179.700 | 179.700 |
+| 800 | 0,236 | 0,122 | 319.600 | 319.600 |
+| 1000 | 0,401 | 0,213 | 499.500 | 499.500 |
 
    
 ## G. Grafik Perbandingan Running Time
 
-## H.  Analisis Perbandingan Kedua Algoritma
+## H. Analisis Perbandingan Kedua Algoritma
+
+## I. Mini ADR
+
+## J. Refrensi
+
 
