@@ -134,10 +134,65 @@ Grafik ini menunjukkan running time (ms) terhadap ukuran input. Pada Selection S
    
 ## G. Grafik Perbandingan Running Time
 
+Grafik berikut dibuat dari data pada tabel bagian F. Ketiga panel memakai skala sumbu yang sama agar bisa dibandingkan langsung.
+
+![Perbandingan running time Selection Sort dan Quick Sort](Screenshots/grafik-running-time.png)
+
+- **Best Case:** kurva Selection Sort melengkung naik, sedangkan Quick Sort hampir rata di dasar grafik.
+- **Average Case:** selisih kedua algoritma paling besar. Pada n = 1000, Selection Sort butuh 0,390 ms dan Quick Sort 0,020 ms.
+- **Worst Case:** kedua kurva melengkung naik karena sama-sama O(n²), tetapi Quick Sort tetap lebih rendah.
+
 ## H. Analisis Perbandingan Kedua Algoritma
+
+### 1. Kompleksitas Teoritis
+| Algoritma | Best Case | Average Case | Worst Case | Ruang Tambahan |
+|---|---|---|---|---|
+| Selection Sort (iteratif) | O(n²) | O(n²) | O(n²) | O(1) |
+| Quick Sort (rekursif) | O(n log n) | O(n log n) | O(n²) | rata-rata O(log n), terburuk O(n) |
+
+### 2. Perbandingan pada n = 1000
+| Skenario | Rasio perbandingan (Selection : Quick) | Rasio waktu (Selection : Quick) |
+|---|---:|---:|
+| Best Case | 41,3 : 1 | 12,5 : 1 |
+| Average Case | 33,6 : 1 | 19,5 : 1 |
+| Worst Case | 1 : 1 | 1,9 : 1 |
+
+### 3. Kesesuaian dengan Teori
+Saat n naik 10 kali (100 ke 1000), jumlah perbandingan Selection Sort naik sekitar 101 kali, sesuai dengan pertumbuhan kuadratik. Jumlah perbandingan Quick Sort naik 14,4 kali pada Best Case dan 15,2 kali pada Average Case, dekat dengan perkiraan n log n yaitu 15 kali. Pada Worst Case, Quick Sort naik 101 kali sehingga berperilaku kuadratik.
+
+Jumlah perbandingan Selection Sort selalu n(n − 1)/2, apa pun urutan datanya. Waktu eksekusinya tetap berbeda antarskenario karena waktu juga dipengaruhi operasi selain perbandingan dan cara CPU memprosesnya. Faktor tersebut tidak diukur pada pengujian ini.
+
+Pada Worst Case, kedua algoritma melakukan jumlah perbandingan yang sama, tetapi Quick Sort lebih cepat. Hal ini menunjukkan bahwa notasi Big-O menggambarkan laju pertumbuhan, bukan waktu pasti.
+
+Keterbatasan pengujian: ukuran input hanya sampai 1000 sehingga sebagian waktu sangat kecil (mendekati 0,001 ms) dan rentan terhadap gangguan pengukuran. Karena itu, jumlah perbandingan menjadi indikator yang lebih stabil daripada running time.
 
 ## I. Mini ADR
 
-## J. Refrensi
+### ADR-001: Memilih Quick Sort pivot tengah untuk pengurutan game berdasarkan tahun rilis
 
+**Status:** Diterima
 
+**Konteks**
+Dashboard publisher perlu mengurutkan daftar game berdasarkan tahun rilis. Dataset berisi 16.327 game valid dengan banyak tahun yang sama.
+
+**Keputusan**
+Quick Sort dengan partisi Hoare dan pivot elemen tengah menjadi pilihan utama. Selection Sort tetap disediakan sebagai pembanding. Keduanya diakses lewat interface `SortingStrategy`.
+
+**Alternatif yang dipertimbangkan**
+- **Selection Sort:** sederhana dan hemat memori, tetapi selalu O(n²). Untuk 16.327 data dibutuhkan 133.277.301 perbandingan.
+- **Quick Sort pivot elemen pertama:** menurun menjadi O(n²) pada data yang sudah terurut.
+
+**Konsekuensi**
+- Positif: pengurutan jauh lebih cepat pada data berukuran besar, termasuk pada data yang sudah terurut naik atau turun.
+- Negatif: butuh ruang *recursion stack*, dan secara teori tetap bisa O(n²) pada susunan data tertentu.
+- Negatif: Quick Sort tidak stabil, sehingga urutan game dengan tahun rilis yang sama bisa berubah dari urutan aslinya.
+
+## J. Referensi
+
+1. Cormen, T. H., Leiserson, C. E., Rivest, R. L., & Stein, C. (2022). *Introduction to Algorithms* (4th ed.). MIT Press.
+2. Sedgewick, R., & Wayne, K. (2011). *Algorithms* (4th ed.). Addison-Wesley.
+3. Hoare, C. A. R. (1962). Quicksort. *The Computer Journal*, 5(1), 10–16.
+4. Nygard, M. (2011). *Documenting Architecture Decisions*. https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions
+5. GregorySmith. *Video Game Sales* [Dataset]. Kaggle. https://www.kaggle.com/datasets/gregorut/videogamesales
+6. JFreeChart. https://www.jfree.org/jfreechart/
+7. Apache Commons CSV. https://commons.apache.org/proper/commons-csv/
