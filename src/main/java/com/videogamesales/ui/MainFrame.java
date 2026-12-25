@@ -1,11 +1,15 @@
 package com.videogamesales.ui;
 
 import java.awt.BorderLayout;
+import java.awt.CardLayout;
 import java.awt.Color;
+import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.GridLayout;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.io.IOException;
 import java.util.List;
 
@@ -60,7 +64,16 @@ public class MainFrame extends JFrame {
 
     private DefaultTableModel tableModel;
     private JTable resultTable;
-    private final XYSeriesCollection chartDataset = new XYSeriesCollection();
+    private final XYSeriesCollection selectionDataset = new XYSeriesCollection();
+    private final XYSeriesCollection quickDataset = new XYSeriesCollection();
+
+    private static final String DASHBOARD_PAGE = "Dashboard";
+    private static final String SORTED_PAGE = "Hasil Sorting";
+    private final CardLayout pageLayout = new CardLayout();
+    private final JPanel pages = new JPanel(pageLayout);
+    private final SortedDataPanel sortedDataPanel = new SortedDataPanel();
+    private JLabel dashboardMenu;
+    private JLabel sortedMenu;
 
     public MainFrame() {
         setTitle("Video Game Sales Analyzer");
@@ -72,7 +85,9 @@ public class MainFrame extends JFrame {
         setLayout(new BorderLayout());
 
         add(createSidebar(), BorderLayout.WEST);
-        add(createDashboard(), BorderLayout.CENTER);
+        pages.add(createDashboard(), DASHBOARD_PAGE);
+        pages.add(sortedDataPanel, SORTED_PAGE);
+        add(pages, BorderLayout.CENTER);
         try {
             GameService gameService = new GameService();
             games = gameService.loadGames("data/vgsales.csv");
@@ -86,6 +101,8 @@ public class MainFrame extends JFrame {
 
             games = java.util.Collections.emptyList();
         }
+
+        sortedDataPanel.setGames(games);
     }
 
     private JPanel createSidebar() {
@@ -107,7 +124,12 @@ public class MainFrame extends JFrame {
         sidebar.add(subtitle);
         sidebar.add(Box.createVerticalStrut(45));
 
-        sidebar.add(createMenuLabel("Dashboard", true));
+        dashboardMenu = createMenuLabel(DASHBOARD_PAGE, true);
+        sortedMenu = createMenuLabel(SORTED_PAGE, false);
+
+        sidebar.add(dashboardMenu);
+        sidebar.add(Box.createVerticalStrut(8));
+        sidebar.add(sortedMenu);
 
         sidebar.add(Box.createVerticalGlue());
 
@@ -128,7 +150,24 @@ public class MainFrame extends JFrame {
         label.setBackground(active ? primaryColor : sidebarColor);
         label.setForeground(Color.WHITE);
         label.setFont(new Font("SansSerif", Font.BOLD, 13));
+        label.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        label.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mousePressed(MouseEvent e) {
+                showPage(text);
+            }
+        });
         return label;
+    }
+
+    private void showPage(String page) {
+        pageLayout.show(pages, page);
+        dashboardMenu.setBackground(
+                DASHBOARD_PAGE.equals(page) ? primaryColor : sidebarColor
+        );
+        sortedMenu.setBackground(
+                SORTED_PAGE.equals(page) ? primaryColor : sidebarColor
+        );
     }
 
     private JPanel createDashboard() {
@@ -344,7 +383,8 @@ public class MainFrame extends JFrame {
         int total = algorithms.length * inputSizes.length * scenarios.length;
 
         tableModel.setRowCount(0);
-        chartDataset.removeAllSeries();
+        clearChart(selectionDataset);
+        clearChart(quickDataset);
         runButton.setEnabled(false);
         runAllButton.setEnabled(false);
         runAllButton.setText("Memproses 0/" + total);
@@ -505,18 +545,48 @@ public class MainFrame extends JFrame {
     }
 
     private JPanel createChartPanel() {
+        JCheckBox logScaleCheck = new JCheckBox("Skala logaritmik");
+        logScaleCheck.setOpaque(false);
+
+        JPanel charts = new JPanel(new GridLayout(1, 2, 15, 0));
+        charts.setOpaque(false);
+        charts.add(createAlgorithmChart(
+                "Selection Sort", selectionDataset, logScaleCheck
+        ));
+        charts.add(createAlgorithmChart(
+                "Quick Sort", quickDataset, logScaleCheck
+        ));
+
+        JPanel panel = createCard();
+        panel.setLayout(new BorderLayout());
+        panel.add(logScaleCheck, BorderLayout.NORTH);
+        panel.add(charts, BorderLayout.CENTER);
+
+        return panel;
+    }
+
+    private ChartPanel createAlgorithmChart(
+            String algorithm,
+            XYSeriesCollection dataset,
+            JCheckBox logScaleCheck) {
+
+        // Satu garis per skenario, urutannya tetap agar warnanya konsisten.
+        for (int i = 0; i < scenarioCombo.getItemCount(); i++) {
+            dataset.addSeries(new XYSeries(scenarioCombo.getItemAt(i)));
+        }
+
         JFreeChart chart = ChartFactory.createXYLineChart(
-                "Perbandingan Running Time",
+                "Running Time " + algorithm,
                 "Ukuran Input (n)",
                 "Running Time (ms)",
-                chartDataset
+                dataset
         );
 
         XYLineAndShapeRenderer renderer
                 = new XYLineAndShapeRenderer(true, true);
+        // Best case, average case, worst case.
         Color[] seriesColors = {
-            Color.RED, Color.BLUE, new Color(0, 140, 70),
-            new Color(215, 120, 0), Color.MAGENTA, new Color(0, 130, 140)
+            new Color(0, 140, 70), Color.BLUE, Color.RED
         };
 
         for (int i = 0; i < seriesColors.length; i++) {
@@ -534,33 +604,30 @@ public class MainFrame extends JFrame {
         ValueAxis linearAxis = chart.getXYPlot().getRangeAxis();
         LogAxis logAxis = new LogAxis("Running Time (ms, skala log)");
 
-        JCheckBox logScaleCheck = new JCheckBox("Skala logaritmik");
-        logScaleCheck.setOpaque(false);
         logScaleCheck.addActionListener(e -> chart.getXYPlot().setRangeAxis(
                 logScaleCheck.isSelected() ? logAxis : linearAxis
         ));
 
-        JPanel panel = createCard();
-        panel.setLayout(new BorderLayout());
-        panel.add(logScaleCheck, BorderLayout.NORTH);
-        panel.add(new ChartPanel(chart), BorderLayout.CENTER);
-
-        return panel;
+        return new ChartPanel(chart);
     }
 
     private void updateChart(BenchmarkResult result) {
-        String seriesName = result.getAlgorithm()
-                + " - " + result.getScenario();
+        XYSeriesCollection dataset
+                = "Selection Sort".equals(result.getAlgorithm())
+                ? selectionDataset
+                : quickDataset;
 
-        if (chartDataset.getSeriesIndex(seriesName) < 0) {
-            chartDataset.addSeries(new XYSeries(seriesName));
-        }
-
-        XYSeries series = chartDataset.getSeries(
-                chartDataset.getSeriesIndex(seriesName)
+        XYSeries series = dataset.getSeries(
+                dataset.getSeriesIndex(result.getScenario())
         );
 
         series.addOrUpdate(result.getInputSize(), result.getExecutionTime());
+    }
+
+    private void clearChart(XYSeriesCollection dataset) {
+        for (int i = 0; i < dataset.getSeriesCount(); i++) {
+            dataset.getSeries(i).clear();
+        }
     }
 
     private JPanel createCard() {
