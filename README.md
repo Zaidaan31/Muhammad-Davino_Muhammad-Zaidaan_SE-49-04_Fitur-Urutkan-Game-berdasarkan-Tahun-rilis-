@@ -3,39 +3,42 @@
 Anggota: 
 1. Muhammad Zaidaan Ammirudin - 103022500022
 2. Muhammad Davino Syaumi Rako - 103022530028
+   
+Kelas : SE 49 04
+
+Dosen Pengampu: MOCH NURUL INDRA AL FAUZAN, S.Kom., M.Eng. (OCH)
 
 ## A. Deskripsi Studi Kasus dan Struktur Project
 
 Studi kasus ini membahas mengenai fitur pengurutan(sorting) daftar game berdasarkan tahun rilis pada dashboard publisher game yang bertujuan agar publisher dapat mengetahui dan melakukan analisis terhadap tren penjualan game dari waktu ke waktu dengan menggunakan algoritma Selection Sort dan Quick Sort dengan konsep Strategy Pattern agar kedua algoritma dapat ditukar tanpa perlu mengubah kode pemanggilnya.
 
 Sturktur Project:
-
-```struktur Project
+```Struktur Project
 Muhammad-Davino_Muhammad-Zaidaan_SE-49-04_Fitur-Urutkan-Game-berdasarkan-Tahun-rilis-/
 ├── data/
 │   └── vgsales.csv
-├── Screenshots/                      # Dokumentasi tampilan & grafik aplikasi
+├── Screenshots/                       # Dokumentasi tampilan & grafik aplikasi
 ├── src/
 │   └── main/java/com/videogamesales/
 │       ├── model/
-│       │   ├── BenchmarkResult.java  # Model hasil benchmark
-│       │   └── Game.java             # Model entitas game
+│       │   ├── BenchmarkResult.java   # Model hasil benchmark
+│       │   └── Game.java              # Model entitas game
 │       ├── service/
-│       │   ├── BenchmarkService.java # Orkestrasi skenario, warm-up, & timing
-│       │   ├── CSVReader.java        # Pembaca & filter file CSV
-│       │   └── GameService.java      # Loader dataset & tampilan konsol
+│       │   ├── BenchmarkService.java  # Orkestrasi skenario, warm-up, & timing
+│       │   ├── CSVReader.java         # Pembaca & filter file CSV
+│       │   └── GameService.java       # Loader dataset & tampilan konsol
 │       ├── sorting/
-│       │   ├── QuickSort.java        # Quick Sort (Hoare + middle pivot)
-│       │   ├── SelectionSort.java    # Selection Sort
-│       │   └── SortingStrategy.java  # Interface Strategy Pattern
-│       └── ui/
-│           ├── MainFrame.java        # Window utama, Dashboard, tabel & grafik
-│           └── SortedDataPanel.java  # Halaman daftar game terurut
+│       │   ├── QuickSort.java         # Quick Sort (Hoare pivot tengah & mode pivot awal)
+│       │   ├── SelectionSort.java     # Selection Sort
+│       │   └── SortingStrategy.java   # Interface Strategy Pattern
+│       ├── ui/
+│       │   ├── MainFrame.java         # Window utama, Dashboard, tabel & grafik
+│       │   └── SortedDataPanel.java   # Halaman daftar game terurut
+│       └── Main.java                  # Entry point aplikasi Swing
 ├── .gitignore
 ├── pom.xml
 └── README.md
 ```
-
 ## B. Deskripsi dua algoritma pilihan
 
 Untuk mengurutkan daftar game berdasarkan tahun rilisnya, studi kasus ini menerapkan dua algoritma iteratif dan rekursif yaitu: 
@@ -64,6 +67,7 @@ Selection Sort menerima data yang sama persis dengan Quick Sort pada setiap sken
 Sebelum diukur, program menjalankan *warm-up* minimal 5 kali dan minimal 500 ms. Waktu eksekusi diukur 11 kali hanya pada proses pengurutan (data disalin sebelum timer berjalan) menggunakan `System.nanoTime()`, lalu diambil nilai mediannya dalam milidetik (ms) beserta jumlah perbandingannya.
 
 ## D. Screenshot tampilan Aplikasi
+## Tampilan Utama Apliksi
 <img width="1280" height="763" alt="image" src="https://github.com/user-attachments/assets/d85b1b9b-f9f7-42c1-8b34-1f0dfc0f3e66" />
 
 ### 1. Tabel Hasil Pengujian
@@ -93,11 +97,11 @@ Grafik ini memakai data yang sama dengan sumbu waktu logaritmik, sehingga nilai 
 * **Yang perlu disiapkan:** JDK 17+, Maven, dan file dataset `data/vgsales.csv`.
   
 1. **Ambil Project dari GitHub**
-  - **Clone repo:**
-     ```bash
-     git clone [https://github.com/Zaidaan31/Muhammad-Davino_Muhammad-Zaidaan_SE-49-04_Fitur-Urutkan-Game-berdasarkan-Tahun-rilis-.git](https://github.com/Zaidaan31/Muhammad-Davino_Muhammad-Zaidaan_SE-49-04_Fitur-Urutkan-Game-berdasarkan-Tahun-rilis-.git)
-     cd Muhammad-Davino_Muhammad-Zaidaan_SE-49-04_Fitur-Urutkan-Game-berdasarkan-Tahun-rilis-
-     ```
+ - **Clone repo:**
+    ```bash
+    git clone [https://github.com/Zaidaan31/Muhammad-Davino_Muhammad-Zaidaan_SE-49-04_Fitur-Urutkan-Game-berdasarkan-Tahun-rilis-.git](https://github.com/Zaidaan31/Muhammad-Davino_Muhammad-Zaidaan_SE-49-04_Fitur-Urutkan-Game-berdasarkan-Tahun-rilis-.git)
+    cd Muhammad-Davino_Muhammad-Zaidaan_SE-49-04_Fitur-Urutkan-Game-berdasarkan-Tahun-rilis-
+    ```
    - **Download ZIP:** klik tombol **Code** → **Download ZIP** di halaman repo, lalu ekstrak foldernya.
 
 2. **Download library dan compile:**
@@ -109,7 +113,7 @@ Grafik ini memakai data yang sama dengan sumbu waktu logaritmik, sehingga nilai 
    Buka folder project di IDE, lalu jalankan `main` dari folder utama project agar `data/vgsales.csv` terbaca.
 
 4. **Menjalankan benchmark:**
-   Di menu **Dashboard**, pilih algoritma, ukuran input, dan skenario, lalu klik **Jalankan Pengujian** untuk sekali uji atau **Jalankan Semua** untuk langsung menjalankan 30 kombinasi. Prosesnya diurus oleh `BenchmarkService.java`, dan hasilnya tampil di tab **Tabel Hasil** serta **Grafik Running Time** (ada opsi centang **Skala logaritmik**). Daftar game yang sudah diurutkan bisa dilihat di menu **Hasil Sorting**.
+   Di menu **Dashboard**, pilih algoritma, ukuran input, dan skenario, lalu klik **Jalankan Pengujian** untuk sekali uji atau **Jalankan Semua** untuk langsung menjalankan 36 kombinasi. Prosesnya diurus oleh `BenchmarkService.java`, dan hasilnya tampil di tab **Tabel Hasil** serta **Grafik Running Time** (ada opsi centang **Skala logaritmik**). Daftar game yang sudah diurutkan bisa dilihat di menu **Hasil Sorting**.
 
 
 ## F. Hasil dan Tabel Running Time
@@ -165,9 +169,9 @@ Grafik berikut dibuat dari data pada tabel bagian F. Ketiga panel memakai skala 
 ### 2. Perbandingan pada n = 1000
 | Skenario | Rasio perbandingan (Selection : Quick) | Rasio waktu (Selection : Quick) |
 |---|---:|---:|
-| Best Case | 41,3 : 1 | 12,5 : 1 |
-| Average Case | 33,6 : 1 | 19,5 : 1 |
-| Worst Case | 1 : 1 | 1,9 : 1 |
+| Best Case | 41,3 : 1 | 9,8 : 1 |
+| Average Case | 33,6 : 1 | 20,7 : 1 |
+| Worst Case | 1 : 1 | 2,1 : 1 |
 
 ### 3. Kesesuaian dengan Teori
 Saat n naik 10 kali (100 ke 1000), jumlah perbandingan Selection Sort naik sekitar 101 kali, sesuai dengan pertumbuhan kuadratik. Jumlah perbandingan Quick Sort naik 14,4 kali pada Best Case dan 15,2 kali pada Average Case, dekat dengan perkiraan n log n yaitu 15 kali. Pada Worst Case, Quick Sort naik 101 kali sehingga berperilaku kuadratik.
@@ -197,6 +201,17 @@ Quick Sort dengan partisi Hoare dan pivot elemen tengah menjadi pilihan utama. S
 - Positif: pengurutan jauh lebih cepat pada data berukuran besar, termasuk pada data yang sudah terurut naik atau turun.
 - Negatif: butuh ruang *recursion stack*, dan secara teori tetap bisa O(n²) pada susunan data tertentu.
 - Negatif: Quick Sort tidak stabil, sehingga urutan game dengan tahun rilis yang sama bisa berubah dari urutan aslinya.
+
+**Mengapa Quick Sort lebih dipilih di produksi meski keduanya punya kasus $O(n^2)$?**
+Rata-rata Quick Sort berjalan di $O(n \log n)$, ramah terhadap *cache* CPU, dan kasus $O(n^2)$-nya bisa dicegah dengan pemilihan pivot yang tepat. Sebaliknya, kompleksitas $O(n^2)$ pada Selection Sort selalu terjadi di semua skenario.
+
+**Strategi menghindari worst case Quick Sort:**
+- **Pivot tengah (*middle pivot*):** default di `QuickSort.java`, menjaga partisi seimbang pada data terurut naik/turun.
+- **Pivot acak (*random pivot*):** memilih pivot secara acak agar pola input tertentu tidak terus memicu partisi timpang.
+- ***Median-of-three*:** mengambil nilai tengah dari elemen awal, tengah, dan akhir.
+- **Partisi Hoare / *3-way partition*:** efektif menghadapi banyak tahun rilis yang sama.
+- **Pendekatan hybrid (*Introsort*):** beralih ke Heap Sort jika rekursi terlalu dalam dan memakai Insertion Sort untuk subarray kecil.
+```
 
 ## J. Referensi
 
