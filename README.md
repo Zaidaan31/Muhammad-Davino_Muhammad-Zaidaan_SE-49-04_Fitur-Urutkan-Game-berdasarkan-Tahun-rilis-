@@ -45,32 +45,46 @@ Untuk mengurutkan daftar game berdasarkan tahun rilisnya, studi kasus ini menera
 
 Kedua algoritma tersebut dihubungkan melalui interface `SortingStrategy` yang memiliki dua method utama, yaitu `sort(Game[] games)` untuk menjalankan proses pengurutan dan `getComparisonCount()` untuk mengambil jumlah perbandingan yang terjadi. Karena `SelectionSort` dan `QuickSort` sama-sama mengimplementasikan `SortingStrategy`, kelas pemanggil seperti `BenchmarkService` dan `SortedDataPanel` dapat memilih maupun menukar algoritma secara dinamis saat program berjalan tanpa perlu mengubah alur pengujian atau tampilan tabelnya.
 
+Khusus skenario *Worst Case*, dipakai varian **pivot elemen pertama** (`new QuickSort(true)`). Varian ini memindahkan elemen yang lebih kecil dari pivot ke sisi kiri, lalu menempatkan pivot di batas pembagiannya. Pada data yang sudah terurut naik, pivot selalu menjadi nilai terkecil sehingga partisinya sangat tidak seimbang dan jumlah perbandingannya $\frac{n(n - 1)}{2}$. Rekursi hanya dilakukan pada partisi yang lebih kecil, sehingga kedalaman recursion stack varian ini paling besar $O(\log n)$.
+
 ## C. Metode Pengujian 
 
 Sampel pengujian diambil dari dataset kaggle.com/datasets/gregorut/videogamesales dengan ukuran input n = 100 - 1000 yang dibagi menjadi 6 variasi ukuran data, yaitu 100, 300, 400, 600, 800, dan 1000 data valid. Sebelum dilakukan pengujian, baris kosong serta data dengan nilai `year` yang kosong, tidak valid, atau bernilai kurang dari sama dengan 0 dibuang terlebih dulu, lalu nilai tahun yang berbentuk desimal diubah ke bilangan bulat. Setiap ukuran sampel diambil dari data valid pertama pada dataset asli dan diberikan dengan susunan yang sama persis kepada Selection Sort dan Quick Sort agar hasil perbandingan performa keduanya adil.
 
-Pengujian dilakukan dengan tiga kondisi yaitu best case, average case, dan worst case. Pada skenario best case, data disusun terurut naik berdasarkan tahunnya (pivot tengah pada Quick Sort membuat pembagian partisi sisi kiri dan kanan seimbang). Pada average case, data disusun secara acak memakai `Random(42)` untuk menggambarkan kondisi normal sekaligus memastikan kedua algoritma mendapat urutan acak yang sama. Pada skenario worst case, data disusun terurut turun berdasarkan tahunnya. Di kode program, Quick Sort tetap memakai pivot tengah dan membagi data dengan dua pointer dari kiri dan kanan (bukan pivot elemen awal atau akhir), sehingga pembagian partisinya tetap cenderung seimbang dan tidak sampai melambat drastis seperti worst case teori. Sebelum diukur, program menjalankan warm-up minimal 5 kali dan minimal 500 ms supaya hasilnya lebih stabil. Waktu eksekusi diukur sebanyak 11 kali khusus pada proses pengurutan saja (data disalin dulu sebelum timer jalan) dalam satuan milidetik (ms) menggunakan `System.nanoTime()`, lalu yang diambil adalah nilai mediannya beserta jumlah perbandingannya. Seluruh hasilnya kemudian dirangkum dalam tabel dan grafik.
+Pengujian dilakukan dengan tiga kondisi:
+
+| Skenario | Susunan data | Pivot Quick Sort |
+|---|---|---|
+| Best Case | Terurut naik berdasarkan tahun | Tengah |
+| Average Case | Acak dengan `Random(42)` | Tengah |
+| Worst Case | Terurut naik berdasarkan tahun | Elemen pertama |
+
+Selection Sort menerima data yang sama persis dengan Quick Sort pada setiap skenario. Karena itu, data Selection Sort pada *Best Case* dan *Worst Case* identik. Label *Best*, *Average*, dan *Worst* mengikuti kondisi Quick Sort, sebab jumlah perbandingan Selection Sort tidak bergantung pada susunan data.
+
+Sebelum diukur, program menjalankan *warm-up* minimal 5 kali dan minimal 500 ms. Waktu eksekusi diukur 11 kali hanya pada proses pengurutan (data disalin sebelum timer berjalan) menggunakan `System.nanoTime()`, lalu diambil nilai mediannya dalam milidetik (ms) beserta jumlah perbandingannya.
 
 ## D. Screenshot tampilan Aplikasi
-### 1. Tabel Hasil Pengujian
-<img width="1280" height="766" alt="image" src="https://github.com/user-attachments/assets/cfbced52-985c-454e-90f4-26ab120bf62c" />
-<img width="1277" height="453" alt="image" src="https://github.com/user-attachments/assets/2acde557-71f0-4b09-8a74-ceb1d9292007" />
-<img width="1280" height="86" alt="image" src="https://github.com/user-attachments/assets/661f3228-49cf-45ef-9dca-b1601a5df598" />
+<img width="1280" height="763" alt="image" src="https://github.com/user-attachments/assets/d85b1b9b-f9f7-42c1-8b34-1f0dfc0f3e66" />
 
+### 1. Tabel Hasil Pengujian
+<img width="2071" height="805" alt="image" src="https://github.com/user-attachments/assets/238a48a1-af5f-420b-9e5c-e86f38f2a594" />
+<img width="2140" height="949" alt="image" src="https://github.com/user-attachments/assets/b10c2596-1602-4aa5-a2c8-435ff34330db" />
+<img width="2148" height="948" alt="image" src="https://github.com/user-attachments/assets/cb6632d4-14f1-4de4-a312-2ba0a2e4ad0b" />
+<img width="2140" height="118" alt="image" src="https://github.com/user-attachments/assets/fcce1d6b-1d1a-4b7e-bd3d-3d454919bbde" />
 Gambar di atas menampilkan hasil 36 kombinasi pengujian (2 algoritma × 6 ukuran input × 3 skenario) dari fitur Jalankan Semua, lengkap dengan jumlah perbandingan dan waktu eksekusi dalam milidetik (ms).
 
 ### 2. Halaman Hasil Sorting
-<img width="2559" height="1528" alt="image" src="https://github.com/user-attachments/assets/4524d6f4-dce8-4032-a413-3fc0b8986e19" />
-Tampilan daftar 16.327 game valid yang sudah diurutkan berdasarkan tahun rilis dari yang paling lama (1980) ke terbaru memakai Quick Sort.
+<img width="2559" height="1525" alt="image" src="https://github.com/user-attachments/assets/783194d8-5744-4a26-9c84-698d1223c08b" />
+<img width="2559" height="1525" alt="image" src="https://github.com/user-attachments/assets/d63803af-943f-4b21-a543-a7546e026f8c" />
+Kedua gambar menampilkan 16.327 game valid yang diurutkan dari tahun terlama ke terbaru dengan Selection Sort dan Quick Sort. Pengelompokan tahunnya sama (baris 1–9 tahun 1980, mulai baris 10 tahun 1981), tetapi urutan game di tahun yang sama berbeda karena keduanya bersifat tidak stabil.
 
-### 3. Grafik Running Time (Skala Logaritmik)
-<img width="1094" height="475" alt="image" src="https://github.com/user-attachments/assets/526e2468-47f4-4c98-969f-bf02db710fd6" />
-Grafik ini memakai data yang sama dengan sumbu waktu berskala logaritmik, sehingga nilai-nilai kecil lebih mudah dibedakan. Jarak vertikal antargaris menunjukkan rasio waktu. Pada Selection Sort, average case dan worst case hampir sama, sedangkan best case konsisten lebih rendah. Pada Quick Sort, worst case terpisah jauh dari best case dan average case, dan jaraknya makin lebar seiring bertambahnya ukuran input.
+### 3. Grafik Running Time (Skala Linear)
+<img width="2182" height="972" alt="image" src="https://github.com/user-attachments/assets/337f915c-b8ee-4626-a9f7-85dba9415e5c" />
+Grafik ini menunjukkan running time terhadap ukuran input. Selection Sort naik melengkung sesuai O(n²), dengan best case paling rendah. Pada Quick Sort, best case dan average case tumbuh landai, sedangkan worst case naik tajam karena pivot awal pada data terurut membuat partisi tidak seimbang.
 
-### 2. Grafik Running Time (Skala Linear)
-<img width="1078" height="478" alt="image" src="https://github.com/user-attachments/assets/6547d71c-9937-437d-9f69-7aa2fabcc9bd" />
-Grafik ini menunjukkan running time (ms) terhadap ukuran input. Pada Selection Sort, average case dan worst case hampir berimpit dan melengkung naik hingga sekitar 0,4 ms pada n = 1000, sesuai dengan O(n²). Best case juga naik, tetapi lebih rendah (0,162 ms). Pada Quick Sort, best case dan average case tumbuh landai (0,013 ms dan 0,020 ms), sesuai dengan O(n log n). Worst case naik tajam hingga 0,213 ms karena pivot awal pada data terurut menghasilkan partisi yang tidak seimbang, yaitu O(n²).
-
+### 4. Grafik Running Time (Skala Logaritmik)
+<img width="2187" height="997" alt="image" src="https://github.com/user-attachments/assets/69f40262-fcda-4e74-b7ea-9461aa2b65f1" />
+Grafik ini memakai data yang sama dengan sumbu waktu logaritmik, sehingga nilai kecil lebih mudah dibedakan. Jarak vertikal antargaris menunjukkan rasio waktu. Pada Quick Sort, worst case terpisah jauh dari dua skenario lainnya, dan jaraknya cenderung melebar saat ukuran input bertambah.
 
 
 ## E. Cara Menjalankan Aplikasi (run)
@@ -103,43 +117,41 @@ Grafik ini menunjukkan running time (ms) terhadap ukuran input. Pada Selection S
 | n | Selection Sort (ms) | Quick Sort (ms) | Perbandingan Selection | Perbandingan Quick |
 |---:|---:|---:|---:|---:|
 | 100 | 0,002 | 0,001 | 4.950 | 838 |
-| 300 | 0,013 | 0,004 | 44.850 | 3.070 |
-| 400 | 0,027 | 0,007 | 79.800 | 4.270 |
-| 600 | 0,057 | 0,009 | 179.700 | 6.788 |
-| 800 | 0,086 | 0,012 | 319.600 | 9.414 |
-| 1000 | 0,162 | 0,013 | 499.500 | 12.093 |
-
+| 300 | 0,017 | 0,004 | 44.850 | 3.070 |
+| 400 | 0,028 | 0,005 | 79.800 | 4.270 |
+| 600 | 0,046 | 0,007 | 179.700 | 6.788 |
+| 800 | 0,086 | 0,011 | 319.600 | 9.414 |
+| 1000 | 0,147 | 0,015 | 499.500 | 12.093 |
 
 ### 2. Average Case
 | n | Selection Sort (ms) | Quick Sort (ms) | Perbandingan Selection | Perbandingan Quick |
 |---:|---:|---:|---:|---:|
-| 100 | 0,005 | 0,002 | 4.950 | 977 |
-| 300 | 0,037 | 0,007 | 44.850 | 3.269 |
-| 400 | 0,067 | 0,007 | 79.800 | 4.888 |
-| 600 | 0,141 | 0,010 | 179.700 | 7.727 |
-| 800 | 0,249 | 0,014 | 319.600 | 9.856 |
-| 1000 | 0,390 | 0,020 | 499.500 | 14.848 |
-
+| 100 | 0,005 | 0,001 | 4.950 | 977 |
+| 300 | 0,034 | 0,004 | 44.850 | 3.269 |
+| 400 | 0,065 | 0,006 | 79.800 | 4.888 |
+| 600 | 0,199 | 0,008 | 179.700 | 7.727 |
+| 800 | 0,208 | 0,014 | 319.600 | 9.856 |
+| 1000 | 0,372 | 0,018 | 499.500 | 14.848 |
 
 ### 3. Worst Case
 | n | Selection Sort (ms) | Quick Sort (ms) | Perbandingan Selection | Perbandingan Quick |
 |---:|---:|---:|---:|---:|
 | 100 | 0,004 | 0,002 | 4.950 | 4.950 |
-| 300 | 0,041 | 0,017 | 44.850 | 44.850 |
-| 400 | 0,069 | 0,028 | 79.800 | 79.800 |
-| 600 | 0,139 | 0,062 | 179.700 | 179.700 |
-| 800 | 0,236 | 0,122 | 319.600 | 319.600 |
-| 1000 | 0,401 | 0,213 | 499.500 | 499.500 |
+| 300 | 0,029 | 0,014 | 44.850 | 44.850 |
+| 400 | 0,055 | 0,025 | 79.800 | 79.800 |
+| 600 | 0,119 | 0,049 | 179.700 | 179.700 |
+| 800 | 0,226 | 0,110 | 319.600 | 319.600 |
+| 1000 | 0,345 | 0,162 | 499.500 | 499.500 |
 
    
 ## G. Grafik Perbandingan Running Time
 
 Grafik berikut dibuat dari data pada tabel bagian F. Ketiga panel memakai skala sumbu yang sama agar bisa dibandingkan langsung.
 
-![Perbandingan running time Selection Sort dan Quick Sort](Screenshots/grafik-running-time.png)
+<img width="946" height="283" alt="image" src="https://github.com/user-attachments/assets/90348624-3120-4195-9d4f-c5a512e6cf24" />
 
 - **Best Case:** kurva Selection Sort melengkung naik, sedangkan Quick Sort hampir rata di dasar grafik.
-- **Average Case:** selisih kedua algoritma paling besar. Pada n = 1000, Selection Sort butuh 0,390 ms dan Quick Sort 0,020 ms.
+- **Average Case:** selisih kedua algoritma paling besar. Pada n = 1000, Selection Sort butuh 0,372 ms dan Quick Sort 0,018 ms.
 - **Worst Case:** kedua kurva melengkung naik karena sama-sama O(n²), tetapi Quick Sort tetap lebih rendah.
 
 ## H. Analisis Perbandingan Kedua Algoritma
@@ -148,7 +160,7 @@ Grafik berikut dibuat dari data pada tabel bagian F. Ketiga panel memakai skala 
 | Algoritma | Best Case | Average Case | Worst Case | Ruang Tambahan |
 |---|---|---|---|---|
 | Selection Sort (iteratif) | O(n²) | O(n²) | O(n²) | O(1) |
-| Quick Sort (rekursif) | O(n log n) | O(n log n) | O(n²) | rata-rata O(log n), terburuk O(n) |
+| Quick Sort (rekursif) | O(n log n) | O(n log n) | O(n²) | pivot tengah: rata-rata O(log n), terburuk O(n); pivot awal: O(log n) |
 
 ### 2. Perbandingan pada n = 1000
 | Skenario | Rasio perbandingan (Selection : Quick) | Rasio waktu (Selection : Quick) |
@@ -160,12 +172,11 @@ Grafik berikut dibuat dari data pada tabel bagian F. Ketiga panel memakai skala 
 ### 3. Kesesuaian dengan Teori
 Saat n naik 10 kali (100 ke 1000), jumlah perbandingan Selection Sort naik sekitar 101 kali, sesuai dengan pertumbuhan kuadratik. Jumlah perbandingan Quick Sort naik 14,4 kali pada Best Case dan 15,2 kali pada Average Case, dekat dengan perkiraan n log n yaitu 15 kali. Pada Worst Case, Quick Sort naik 101 kali sehingga berperilaku kuadratik.
 
-Jumlah perbandingan Selection Sort selalu n(n − 1)/2, apa pun urutan datanya. Waktu eksekusinya tetap berbeda antarskenario karena waktu juga dipengaruhi operasi selain perbandingan dan cara CPU memprosesnya. Faktor tersebut tidak diukur pada pengujian ini.
+Jumlah perbandingan Selection Sort selalu n(n − 1)/2, apa pun urutan datanya. Data *Best Case* dan *Worst Case* untuk Selection Sort identik, tetapi waktunya berbeda (0,147 ms dan 0,345 ms pada n = 1000). Perbedaan ini diduga berasal dari optimasi JIT pada JVM: *Best Case* dijalankan lebih dulu, sebelum kode pengurutan pernah memproses data acak. Setelah *Average Case*, kode hasil kompilasi JIT dapat berubah. Jadi selisih tersebut bukan disebabkan oleh susunan data.
 
 Pada Worst Case, kedua algoritma melakukan jumlah perbandingan yang sama, tetapi Quick Sort lebih cepat. Hal ini menunjukkan bahwa notasi Big-O menggambarkan laju pertumbuhan, bukan waktu pasti.
 
 Keterbatasan pengujian: ukuran input hanya sampai 1000 sehingga sebagian waktu sangat kecil (mendekati 0,001 ms) dan rentan terhadap gangguan pengukuran. Karena itu, jumlah perbandingan menjadi indikator yang lebih stabil daripada running time.
-
 ## I. Mini ADR
 
 ### ADR-001: Memilih Quick Sort pivot tengah untuk pengurutan game berdasarkan tahun rilis
