@@ -91,7 +91,7 @@ Sebelum diukur, program menjalankan *warm-up* minimal 5 kali dan minimal 500 ms.
    Di menu **Dashboard**, pilih algoritma, ukuran input, dan skenario, lalu klik **Jalankan Pengujian** untuk sekali uji atau **Jalankan Semua** untuk langsung menjalankan 36 kombinasi. Prosesnya diurus oleh `BenchmarkService.java`, dan hasilnya tampil di tab **Tabel Hasil** serta **Grafik Running Time** (ada opsi centang **Skala logaritmik**). Daftar game yang sudah diurutkan bisa dilihat di menu **Hasil Sorting**.
 
 ## E. Screenshot tampilan Aplikasi
-### Tampilan Utama Apliksi
+### Tampilan Utama Aplikasi
 <img width="1280" height="763" alt="image" src="https://github.com/user-attachments/assets/d85b1b9b-f9f7-42c1-8b34-1f0dfc0f3e66" />
 
 ### 1. Tabel Hasil Pengujian
