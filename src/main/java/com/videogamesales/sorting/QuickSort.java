@@ -5,15 +5,60 @@ import com.videogamesales.model.Game;
 
 public class QuickSort implements SortingStrategy {
 
+    private final boolean firstElementPivot;
     private long comparisonCount;
+
+    
+    public QuickSort() {
+        this(false);
+    }
+
+  
+    public QuickSort(boolean firstElementPivot) {
+        this.firstElementPivot = firstElementPivot;
+    }
 
     @Override
     public void sort(Game[] games) {
         comparisonCount = 0;
 
         if (games.length > 1) {
-            quickSort(games, 0, games.length - 1);
+            if (firstElementPivot) {                              
+                quickSortFirstPivot(games, 0, games.length - 1);  
+            }else{                                             
+                quickSort(games, 0, games.length - 1);
+            }                                                     
         }
+    }
+        private void quickSortFirstPivot(Game[] games, int low, int high) {
+        while (low < high) {
+            int pivot = games[low].getYear();
+            int boundary = low;
+
+            for (int j = low + 1; j <= high; j++) {
+                comparisonCount++;
+
+                if (games[j].getYear() < pivot) {
+                    swap(games, ++boundary, j);
+                }
+            }
+
+            swap(games, low, boundary);
+
+            if (boundary - low < high - boundary) {
+                quickSortFirstPivot(games, low, boundary - 1);
+                low = boundary + 1;
+            } else {
+                quickSortFirstPivot(games, boundary + 1, high);
+                high = boundary - 1;
+            }
+        }
+    }
+
+    private void swap(Game[] games, int a, int b) {
+        Game temp = games[a];
+        games[a] = games[b];
+        games[b] = temp;
     }
 
     private void quickSort(Game[] games, int low, int high) {
@@ -57,4 +102,5 @@ public class QuickSort implements SortingStrategy {
     public long getComparisonCount() {
         return comparisonCount;
     }
+}
 }
