@@ -66,8 +66,32 @@ Selection Sort menerima data yang sama persis dengan Quick Sort pada setiap sken
 
 Sebelum diukur, program menjalankan *warm-up* minimal 5 kali dan minimal 500 ms. Waktu eksekusi diukur 11 kali hanya pada proses pengurutan (data disalin sebelum timer berjalan) menggunakan `System.nanoTime()`, lalu diambil nilai mediannya dalam milidetik (ms) beserta jumlah perbandingannya.
 
-## D. Screenshot tampilan Aplikasi
-## Tampilan Utama Apliksi
+## D. Cara Menjalankan Aplikasi (run)
+
+* **Dibuat dengan:** Java 17 (Swing), Maven, JFreeChart 1.5.5, dan Apache Commons CSV 1.11.0.
+* **Yang perlu disiapkan:** JDK 17+, Maven, dan file dataset `data/vgsales.csv`.
+  
+1. **Ambil Project dari GitHub**
+   - **Clone repo:**
+     ```bash
+     git clone https://github.com/Zaidaan31/Muhammad-Davino_Muhammad-Zaidaan_SE-49-04_Fitur-Urutkan-Game-berdasarkan-Tahun-rilis-.git
+     cd Muhammad-Davino_Muhammad-Zaidaan_SE-49-04_Fitur-Urutkan-Game-berdasarkan-Tahun-rilis-
+     ```
+   - **Download ZIP:** klik tombol **Code** → **Download ZIP** di halaman repo, lalu ekstrak foldernya.
+     
+2. **Download library dan compile:**
+   ```bash
+   mvn compile
+   ```
+
+3. **Jalankan aplikasinya:**
+   Buka folder project di IDE, lalu jalankan `com.videogamesales.Main` (`Main.java`) dari folder utama project agar `data/vgsales.csv` terbaca.
+
+4. **Menjalankan benchmark:**
+   Di menu **Dashboard**, pilih algoritma, ukuran input, dan skenario, lalu klik **Jalankan Pengujian** untuk sekali uji atau **Jalankan Semua** untuk langsung menjalankan 36 kombinasi. Prosesnya diurus oleh `BenchmarkService.java`, dan hasilnya tampil di tab **Tabel Hasil** serta **Grafik Running Time** (ada opsi centang **Skala logaritmik**). Daftar game yang sudah diurutkan bisa dilihat di menu **Hasil Sorting**.
+
+## E. Screenshot tampilan Aplikasi
+### Tampilan Utama Apliksi
 <img width="1280" height="763" alt="image" src="https://github.com/user-attachments/assets/d85b1b9b-f9f7-42c1-8b34-1f0dfc0f3e66" />
 
 ### 1. Tabel Hasil Pengujian
@@ -91,29 +115,6 @@ Grafik ini menunjukkan running time terhadap ukuran input. Selection Sort naik m
 Grafik ini memakai data yang sama dengan sumbu waktu logaritmik, sehingga nilai kecil lebih mudah dibedakan. Jarak vertikal antargaris menunjukkan rasio waktu. Pada Quick Sort, worst case terpisah jauh dari dua skenario lainnya, dan jaraknya cenderung melebar saat ukuran input bertambah.
 
 
-## E. Cara Menjalankan Aplikasi (run)
-
-* **Dibuat dengan:** Java 17 (Swing), Maven, JFreeChart 1.5.5, dan Apache Commons CSV 1.11.0.
-* **Yang perlu disiapkan:** JDK 17+, Maven, dan file dataset `data/vgsales.csv`.
-  
-1. **Ambil Project dari GitHub**
- - **Clone repo:**
-    ```bash
-    git clone [https://github.com/Zaidaan31/Muhammad-Davino_Muhammad-Zaidaan_SE-49-04_Fitur-Urutkan-Game-berdasarkan-Tahun-rilis-.git](https://github.com/Zaidaan31/Muhammad-Davino_Muhammad-Zaidaan_SE-49-04_Fitur-Urutkan-Game-berdasarkan-Tahun-rilis-.git)
-    cd Muhammad-Davino_Muhammad-Zaidaan_SE-49-04_Fitur-Urutkan-Game-berdasarkan-Tahun-rilis-
-    ```
-   - **Download ZIP:** klik tombol **Code** → **Download ZIP** di halaman repo, lalu ekstrak foldernya.
-
-2. **Download library dan compile:**
-   ```bash
-   mvn compile
-   ```
-
-3. **Jalankan aplikasinya:**
-   Buka folder project di IDE, lalu jalankan `main` dari folder utama project agar `data/vgsales.csv` terbaca.
-
-4. **Menjalankan benchmark:**
-   Di menu **Dashboard**, pilih algoritma, ukuran input, dan skenario, lalu klik **Jalankan Pengujian** untuk sekali uji atau **Jalankan Semua** untuk langsung menjalankan 36 kombinasi. Prosesnya diurus oleh `BenchmarkService.java`, dan hasilnya tampil di tab **Tabel Hasil** serta **Grafik Running Time** (ada opsi centang **Skala logaritmik**). Daftar game yang sudah diurutkan bisa dilihat di menu **Hasil Sorting**.
 
 
 ## F. Hasil dan Tabel Running Time
@@ -211,7 +212,6 @@ Rata-rata Quick Sort berjalan di $O(n \log n)$, ramah terhadap *cache* CPU, dan 
 - ***Median-of-three*:** mengambil nilai tengah dari elemen awal, tengah, dan akhir.
 - **Partisi Hoare / *3-way partition*:** efektif menghadapi banyak tahun rilis yang sama.
 - **Pendekatan hybrid (*Introsort*):** beralih ke Heap Sort jika rekursi terlalu dalam dan memakai Insertion Sort untuk subarray kecil.
-```
 
 ## J. Referensi
 
