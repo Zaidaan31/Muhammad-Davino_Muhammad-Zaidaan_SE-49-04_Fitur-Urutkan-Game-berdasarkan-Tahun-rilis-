@@ -96,7 +96,6 @@ Sebelum diukur, program menjalankan *warm-up* minimal 5 kali dan minimal 500 ms.
 
 ### 1. Tabel Hasil Pengujian
 <img width="2071" height="805" alt="image" src="https://github.com/user-attachments/assets/238a48a1-af5f-420b-9e5c-e86f38f2a594" />
-<img width="2140" height="949" alt="image" src="https://github.com/user-attachments/assets/b10c2596-1602-4aa5-a2c8-435ff34330db" />
 <img width="2148" height="948" alt="image" src="https://github.com/user-attachments/assets/cb6632d4-14f1-4de4-a312-2ba0a2e4ad0b" />
 <img width="2140" height="118" alt="image" src="https://github.com/user-attachments/assets/fcce1d6b-1d1a-4b7e-bd3d-3d454919bbde" />
 Gambar di atas menampilkan hasil 36 kombinasi pengujian (2 algoritma × 6 ukuran input × 3 skenario) dari fitur Jalankan Semua, lengkap dengan jumlah perbandingan dan waktu eksekusi dalam milidetik (ms).
