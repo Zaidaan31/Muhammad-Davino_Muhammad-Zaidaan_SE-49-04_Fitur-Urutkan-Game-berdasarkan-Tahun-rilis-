@@ -243,7 +243,7 @@ public class MainFrame extends JFrame {
                 new String[]{
                     "Best Case (Terurut Naik)",
                     "Average Case (Acak)",
-                    "Worst Case (Terurut Turun)"
+                    "Worst Case (Terurut Naik, Pivot Pertama)"
                 }
         );
         scenarioField.add(scenarioCombo);
