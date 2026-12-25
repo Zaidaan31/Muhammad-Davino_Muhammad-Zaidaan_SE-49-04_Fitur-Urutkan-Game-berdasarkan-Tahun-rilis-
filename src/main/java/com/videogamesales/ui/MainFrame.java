@@ -13,6 +13,7 @@ import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
+import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -30,7 +31,9 @@ import javax.swing.table.DefaultTableModel;
 import org.jfree.chart.ChartFactory;
 import org.jfree.chart.ChartPanel;
 import org.jfree.chart.JFreeChart;
+import org.jfree.chart.axis.LogAxis;
 import org.jfree.chart.axis.NumberAxis;
+import org.jfree.chart.axis.ValueAxis;
 import org.jfree.chart.renderer.xy.XYLineAndShapeRenderer;
 import org.jfree.data.xy.XYSeries;
 import org.jfree.data.xy.XYSeriesCollection;
@@ -50,6 +53,7 @@ public class MainFrame extends JFrame {
     private JComboBox<String> scenarioCombo;
     private JSpinner inputSizeSpinner;
     private JButton runButton;
+    private JButton runAllButton;
     private List<Game> games;
     private final BenchmarkService benchmarkService
             = new BenchmarkService();
@@ -104,10 +108,6 @@ public class MainFrame extends JFrame {
         sidebar.add(Box.createVerticalStrut(45));
 
         sidebar.add(createMenuLabel("Dashboard", true));
-        sidebar.add(Box.createVerticalStrut(15));
-        sidebar.add(createMenuLabel("Benchmark", false));
-        sidebar.add(Box.createVerticalStrut(15));
-        sidebar.add(createMenuLabel("Results", false));
 
         sidebar.add(Box.createVerticalGlue());
 
@@ -246,6 +246,7 @@ public class MainFrame extends JFrame {
             }
 
             runButton.setEnabled(false);
+            runAllButton.setEnabled(false);
             runButton.setText("Memproses...");
 
             SwingWorker<BenchmarkResult, Void> worker
@@ -266,18 +267,7 @@ public class MainFrame extends JFrame {
                     try {
                         BenchmarkResult result = get();
 
-                        tableModel.addRow(new Object[]{
-                            result.getAlgorithm(),
-                            result.getScenario(),
-                            result.getInputSize(),
-                            result.getComparisonCount(),
-                            String.format(
-                            "%.3f ms",
-                            result.getExecutionTime()
-                            )
-                        });
-
-                        updateChart(result);
+                        addResult(result);
 
                         JOptionPane.showMessageDialog(
                                 MainFrame.this,
@@ -305,6 +295,7 @@ public class MainFrame extends JFrame {
                         );
                     } finally {
                         runButton.setEnabled(true);
+                        runAllButton.setEnabled(true);
                         runButton.setText("Jalankan Pengujian");
                     }
                 }
@@ -315,6 +306,13 @@ public class MainFrame extends JFrame {
 
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
         buttonPanel.setOpaque(false);
+        runAllButton = new JButton("Jalankan Semua");
+        runAllButton.setFocusPainted(false);
+        runAllButton.setFont(new Font("SansSerif", Font.BOLD, 13));
+        runAllButton.setPreferredSize(new Dimension(190, 40));
+        runAllButton.addActionListener(e -> runAllBenchmarks());
+
+        buttonPanel.add(runAllButton);
         buttonPanel.add(runButton);
 
         panel.add(title, BorderLayout.NORTH);
@@ -322,6 +320,105 @@ public class MainFrame extends JFrame {
         panel.add(buttonPanel, BorderLayout.SOUTH);
 
         return panel;
+    }
+
+    private void runAllBenchmarks() {
+        if (games == null || games.isEmpty()) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Dataset belum berhasil dimuat.",
+                    "Error",
+                    JOptionPane.ERROR_MESSAGE
+            );
+            return;
+        }
+
+        String[] algorithms = {"Selection Sort", "Quick Sort"};
+        int[] inputSizes = {100, 1000, 5000, 10000, games.size()};
+        String[] scenarios = new String[scenarioCombo.getItemCount()];
+
+        for (int i = 0; i < scenarios.length; i++) {
+            scenarios[i] = scenarioCombo.getItemAt(i);
+        }
+
+        int total = algorithms.length * inputSizes.length * scenarios.length;
+
+        tableModel.setRowCount(0);
+        chartDataset.removeAllSeries();
+        runButton.setEnabled(false);
+        runAllButton.setEnabled(false);
+        runAllButton.setText("Memproses 0/" + total);
+
+        SwingWorker<Void, BenchmarkResult> worker = new SwingWorker<>() {
+
+            @Override
+            protected Void doInBackground() {
+                for (String scenario : scenarios) {
+                    for (int inputSize : inputSizes) {
+                        for (String algorithm : algorithms) {
+                            publish(benchmarkService.runBenchmark(
+                                    games,
+                                    algorithm,
+                                    inputSize,
+                                    scenario
+                            ));
+                        }
+                    }
+                }
+
+                return null;
+            }
+
+            @Override
+            protected void process(List<BenchmarkResult> results) {
+                for (BenchmarkResult result : results) {
+                    addResult(result);
+                }
+
+                runAllButton.setText(
+                        "Memproses " + tableModel.getRowCount() + "/" + total
+                );
+            }
+
+            @Override
+            protected void done() {
+                try {
+                    get();
+
+                    JOptionPane.showMessageDialog(
+                            MainFrame.this,
+                            "Semua pengujian selesai.",
+                            "Hasil Benchmark",
+                            JOptionPane.INFORMATION_MESSAGE
+                    );
+                } catch (Exception ex) {
+                    JOptionPane.showMessageDialog(
+                            MainFrame.this,
+                            "Pengujian gagal: " + ex.getMessage(),
+                            "Benchmark Error",
+                            JOptionPane.ERROR_MESSAGE
+                    );
+                } finally {
+                    runButton.setEnabled(true);
+                    runAllButton.setEnabled(true);
+                    runAllButton.setText("Jalankan Semua");
+                }
+            }
+        };
+
+        worker.execute();
+    }
+
+    private void addResult(BenchmarkResult result) {
+        tableModel.addRow(new Object[]{
+            result.getAlgorithm(),
+            result.getScenario(),
+            result.getInputSize(),
+            result.getComparisonCount(),
+            String.format("%.3f ms", result.getExecutionTime())
+        });
+
+        updateChart(result);
     }
 
     private JPanel createInputField(String labelText) {
@@ -417,6 +514,15 @@ public class MainFrame extends JFrame {
 
         XYLineAndShapeRenderer renderer
                 = new XYLineAndShapeRenderer(true, true);
+        Color[] seriesColors = {
+            Color.RED, Color.BLUE, new Color(0, 140, 70),
+            new Color(215, 120, 0), Color.MAGENTA, new Color(0, 130, 140)
+        };
+
+        for (int i = 0; i < seriesColors.length; i++) {
+            renderer.setSeriesPaint(i, seriesColors[i]);
+        }
+
         chart.getXYPlot().setRenderer(renderer);
         chart.getXYPlot().setBackgroundPaint(Color.WHITE);
         chart.getXYPlot().setRangeGridlinePaint(new Color(210, 215, 225));
@@ -425,8 +531,18 @@ public class MainFrame extends JFrame {
         NumberAxis inputAxis = (NumberAxis) chart.getXYPlot().getDomainAxis();
         inputAxis.setAutoRangeIncludesZero(true);
 
+        ValueAxis linearAxis = chart.getXYPlot().getRangeAxis();
+        LogAxis logAxis = new LogAxis("Running Time (ms, skala log)");
+
+        JCheckBox logScaleCheck = new JCheckBox("Skala logaritmik");
+        logScaleCheck.setOpaque(false);
+        logScaleCheck.addActionListener(e -> chart.getXYPlot().setRangeAxis(
+                logScaleCheck.isSelected() ? logAxis : linearAxis
+        ));
+
         JPanel panel = createCard();
         panel.setLayout(new BorderLayout());
+        panel.add(logScaleCheck, BorderLayout.NORTH);
         panel.add(new ChartPanel(chart), BorderLayout.CENTER);
 
         return panel;
