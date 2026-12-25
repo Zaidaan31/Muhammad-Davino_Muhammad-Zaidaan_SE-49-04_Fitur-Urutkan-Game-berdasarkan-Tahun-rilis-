@@ -111,7 +111,7 @@ public class BenchmarkService {
                 Collections.shuffle(games, new Random(42));
                 break;
 
-            case "Worst Case (Terurut Turun)":
+            case "Worst Case (Terurut Naik, Pivot Awal)":
                 games.sort(
                         Comparator.comparingInt(Game::getYear)
                                 .reversed()
